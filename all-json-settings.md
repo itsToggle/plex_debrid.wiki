@@ -74,6 +74,7 @@ See the README.md file for a more indepth description of this setting.
 ## Debrid Service Settings
 ### Debrid Services
 This setting represents all actively used debrid services. This shows all possible values:
+
 	"Debrid Services": [
 		"Real Debrid",	
 		"All Debrid",	
