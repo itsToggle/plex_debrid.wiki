@@ -24,6 +24,7 @@ This settings is just to create a pretty sub-menu for plex and trakt to bundle a
 	"Plex server address": "http://localhost:32400",
 	"Plex \"movies\" library": "1",
 	"Plex \"shows\" library": "2",
+	"Plex library check": [['1'],['2'],['...']],		#(List of library sections to check for existing content before download. Default: [] will check entire library)
 ## Trakt Settings
 ### Trakt users
 	"Trakt users": [
