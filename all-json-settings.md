@@ -1,3 +1,5 @@
+(outdated)
+
 ## Content Services
 This settings is just to create a pretty sub-menu for plex and trakt to bundle all plex and trakt related settings together in one place.
 
