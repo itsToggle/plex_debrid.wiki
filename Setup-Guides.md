@@ -21,7 +21,7 @@ This setup will utilize "screens", which are virtual Linux terminals.
 9) choose "no" when asked for advanced settings
 10) continue through the rest of the prompted instructions.
 11) type `q` to quit the rclone config menu.
-12) run `mkdir torrents`
+12) run `mkdir torrents` to create a directory named "torrents"
 13) run `screen -S rclone` to create a new virtual terminal named "rclone"
 14) press enter. You are now in the virtual terminal.
 15) run `./rclone-linux-arm64 mount realdebrid: torrents --dir-cache-time 10s --allow-other`
@@ -73,7 +73,7 @@ This setup will utilize "screens", which are virtual Linux terminals.
 9) choose "no" when asked for advanced settings
 10) continue through the rest of the prompted instructions.
 11) type `q` to quit the rclone config menu.
-12) run `mkdir torrents`
+12) run `mkdir torrents` to create a directory named "torrents"
 13) run `screen -S rclone` to create a new virtual terminal named "rclone"
 14) press enter. You are now in the virtual terminal.
 15) run `./rclone-linux mount realdebrid: torrents --dir-cache-time 10s --allow-other`
