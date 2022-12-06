@@ -129,8 +129,7 @@ This setup guide will follow the readme closely, but will go into more detail in
 1) download the latest 'rclone.exe' file from here: https://github.com/itsToggle/rclone_RD/releases
 2) create a folder on your desktop named "rclone" and open it
 3) copy the downloaded "rclone.exe" file to that folder.
-4a) windows 10: in the opened windows explorer, click on the "file" ribbon and then click on "open PowerShell here" to open a terminal
-4b) windows 11: right-click on the "rclone" folder on your desktop. Press and hold the `shift` key on your keyboard and click on "show more options". Select "Open PowerShell here". A terminal opens.
+4) windows 10: *in the opened windows explorer, click on the "file" ribbon and then click on "open PowerShell here" to open a terminal* windows 11: *right-click on the "rclone" folder on your desktop. Press and hold the `shift` key on your keyboard and click on "show more options". Select "Open PowerShell here". A terminal opens.*
 5) inside the terminal, write the command `./rclone.exe config` and press enter
 6) type `n` to create a new rclone remote
 7) enter `realdebrid` as the name of the remote
@@ -153,9 +152,8 @@ This setup guide will follow the readme closely, but will go into more detail in
 
 ## Setup plex_debrid:
 0) open https://GitHub.com/itsToggle/plex_debrid click on "code" (top right) and then "download zip". Extract the downloaded zip to your desktop, which should create a "plex_debrid" folder.
-1a) windows 10: open the "plex_debrid" folder. in the opened windows explorer, click on the "file" ribbon and then click on "open PowerShell here" to open a terminal
-2b) windows 11: right-click on the "plex_debrid" folder on your desktop. Press and hold the `shift` key on your keyboard and click on "show more options". Select "Open PowerShell here". A terminal opens.
-3) inside the terminal, run `pip install -r requirements.txt`
-4) start the script by running `python ./main.py`
-5) follow the prompted instructions and the main readme from here.
-6) For an autostart routine for both rclone and plex_debrid check out: https://discord.com/channels/1021692389368283158/1021692389812871170/1034011741979414538
+1) windows 10: *open the "plex_debrid" folder. in the opened windows explorer, click on the "file" ribbon and then click on "open PowerShell here" to open a terminal* windows 11: *right-click on the "plex_debrid" folder on your desktop. Press and hold the `shift` key on your keyboard and click on "show more options". Select "Open PowerShell here". A terminal opens.*
+2) inside the terminal, run `pip install -r requirements.txt`
+3) start the script by running `python ./main.py`
+4) follow the prompted instructions and the main readme from here.
+5) For an autostart routine for both rclone and plex_debrid check out: https://discord.com/channels/1021692389368283158/1021692389812871170/1034011741979414538
