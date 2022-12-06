@@ -10,6 +10,9 @@ This setup will utilize "screens", which are virtual Linux terminals.
 5) install pip if not present
 
 ## Mounting realdebrid:
+
+*Please keep in mind that most debrid services dont allow you to access their service from multiple IP addresses in parallel. This is not an issue if you have a Plex server running, since everything you stream through plex (from any location, no matter how many in parallel) is routed through your servers IP address. While you have your plex server running though, you should not download from your debrid service in any other way than through plex.*
+
 1) open a linux terminal
 2) run `wget https://github.com/itsToggle/rclone_RD/releases/download/v1.58.1-rd.2.0/rclone-linux-arm64`
 3) run `chmod u+x ./rclone-linux-arm64`
@@ -31,13 +34,16 @@ This setup will utilize "screens", which are virtual Linux terminals.
 19) you have successfully mounted realdebrid. You can return to your virtual rclone terminal any time by running `screen -r rclone`.
 
 ## Setup Plex:
-0) follow any number of online guides on how to install and start your Plex server. Once the server is running and you have claimed it with your Plex account, follow these steps:
-0) edit your library and server settings as suggested in the plex_debrid readme
+
+*follow any number of online guides on how to install and start your Plex server. Once the server is running and you have claimed it with your Plex account, follow these steps:*
+
 1) open a linux terminal
 2) run `chown -R plex:plex torrents`
 3) open the Plex webUI
 4) create a new Plex library for movies, add the folders "/torrents/default" and "/torrents/movies"
 5) create a new Plex library for shows, add the folders "/torrents/default" and "/torrents/shows"
+6) *Recommendation: disable 'video preview thumbnails', disable the scheduled task 'perfom extensive media analysis' to reduce the download traffic*
+7) Disable the libary setting "Empty trash after every scan", to make sure that no content is removed accidentaly
 
 ## Setup plex_debrid:
 1) open a linux terminal 
@@ -62,6 +68,9 @@ This setup will utilize "screens", which are virtual Linux terminals.
 5) install pip if not present
 
 ## Mounting realdebrid:
+
+*Please keep in mind that most debrid services dont allow you to access their service from multiple IP addresses in parallel. This is not an issue if you have a Plex server running, since everything you stream through plex (from any location, no matter how many in parallel) is routed through your servers IP address. While you have your plex server running though, you should not download from your debrid service in any other way than through plex.*
+
 1) open a linux terminal
 2) run `wget https://github.com/itsToggle/rclone_RD/releases/download/v1.58.1-rd.2.0/rclone-linux`
 3) run `chmod u+x ./rclone-linux`
@@ -83,13 +92,15 @@ This setup will utilize "screens", which are virtual Linux terminals.
 19) you have successfully mounted realdebrid. You can return to your virtual rclone terminal any time by running `screen -r rclone`.
 
 ## Setup Plex:
-0) follow any number of online guides on how to install and start your Plex server. Once the server is running and you have claimed it with your Plex account, follow these steps:
-0) edit your library and server settings as suggested in the plex_debrid readme
+*follow any number of online guides on how to install and start your Plex server. Once the server is running and you have claimed it with your Plex account, follow these steps:*
+
 1) open a linux terminal
 2) run `chown -R plex:plex torrents`
 3) open the Plex webUI
 4) create a new Plex library for movies, add the folders "/torrents/default" and "/torrents/movies"
 5) create a new Plex library for shows, add the folders "/torrents/default" and "/torrents/shows"
+6) *Recommendation: disable 'video preview thumbnails', disable the scheduled task 'perfom extensive media analysis' to reduce the download traffic*
+7) Disable the libary setting "Empty trash after every scan", to make sure that no content is removed accidentaly
 
 ## Setup plex_debrid:
 1) open a linux terminal 
@@ -101,3 +112,50 @@ This setup will utilize "screens", which are virtual Linux terminals.
 7) follow the setup instructions
 8) choose option "1) Run" to run the download automation
 9) press `ctrl` + `a` and then press `d` to exit out of the virtual terminal. You can return to the terminal any time by running `screen -r plex_debrid`
+
+
+# Windows Setup
+This setup guide will follow the readme closely, but will go into more detail in some areas.
+
+## Preperation:
+1) install python 3.XX
+2) install pip (https://pypi.org/project/pip/)
+3) install winfsp (https://winfsp.dev/)
+
+## Mounting realdebrid:
+
+*Please keep in mind that most debrid services dont allow you to access their service from multiple IP addresses in parallel. This is not an issue if you have a Plex server running, since everything you stream through plex (from any location, no matter how many in parallel) is routed through your servers IP address. While you have your plex server running though, you should not download from your debrid service in any other way than through plex.*
+
+1) download the latest 'rclone.exe' file from here: https://github.com/itsToggle/rclone_RD/releases
+2) create a folder on your desktop named "rclone" and open it
+3) copy the downloaded "rclone.exe" file to that folder.
+4a) windows 10: in the opened windows explorer, click on the "file" ribbon and then click on "open PowerShell here" to open a terminal
+4b) windows 11: right-click on the "rclone" folder on your desktop. Press and hold the `shift` key on your keyboard and click on "show more options". Select "Open PowerShell here". A terminal opens.
+5) inside the terminal, write the command `./rclone.exe config` and press enter
+6) type `n` to create a new rclone remote
+7) enter `realdebrid` as the name of the remote
+8) enter `47` to choose the "realdebrid" remote type
+9) enter your realdebrid API key (https://real-debrid.com/apitoken)
+10) choose `no` when asked to edit the advanced configuration
+11) follow the rest of the prompted instructions
+12) enter `q` to quit out of the rclone config menu
+13) enter `./rclone.exe cmount realdebrid: X: --dir-cache-time 10s` to mount realdebrid. A new virtual computer drive with the letter `X` named `realdebrid` should show up on your computer. You should find 3 folders inside it, "movies", "shows" and "default".
+14) keep the terminal opened in order to keep rclone running. If everything works and you want to run rclone in the background, you can close the terminal and open it again like described in step 4. Now run the command `./rclone.exe cmount realdebrid: X: --dir-cache-time 10s --no-console`. The console should close and rclone should run in the background. For an autostart routine for both rclone and plex_debrid check out: https://discord.com/channels/1021692389368283158/1021692389812871170/1034011741979414538
+
+## Setup Plex:
+0) follow any number of online guides on how to install and start your Plex server. Once the server is running and you have claimed it with your Plex account, follow these steps:
+
+1) open the Plex webUI 
+2) create a new Plex library for movies, add the folders "X:/default" and "X:/movies"
+3) create a new Plex library for shows, add the folders "X:/default" and "X:/shows"
+6) *Recommendation: disable 'video preview thumbnails', disable the scheduled task 'perfom extensive media analysis' to reduce the download traffic*
+7) Disable the libary setting "Empty trash after every scan", to make sure that no content is removed accidentaly
+
+## Setup plex_debrid:
+0) open https://GitHub.com/itsToggle/plex_debrid click on "code" (top right) and then "download zip". Extract the downloaded zip to your desktop, which should create a "plex_debrid" folder.
+1a) windows 10: open the "plex_debrid" folder. in the opened windows explorer, click on the "file" ribbon and then click on "open PowerShell here" to open a terminal
+2b) windows 11: right-click on the "plex_debrid" folder on your desktop. Press and hold the `shift` key on your keyboard and click on "show more options". Select "Open PowerShell here". A terminal opens.
+3) inside the terminal, run `pip install -r requirements.txt`
+4) start the script by running `python ./main.py`
+5) follow the prompted instructions and the main readme from here.
+6) For an autostart routine for both rclone and plex_debrid check out: https://discord.com/channels/1021692389368283158/1021692389812871170/1034011741979414538
