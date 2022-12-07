@@ -2,14 +2,14 @@
 This setup guide will follow the readme closely, but will go into more detail in some areas.
 This setup will utilize "screens", which are virtual Linux terminals.
 
-## Preperation:
+## 0) Preperation:
 1) open a linux terminal
 2) run `apt install screen`
 3) run `apt install git`
 4) install python 3.XX if not present
 5) install pip if not present
 
-## Mounting realdebrid:
+## 1) Mounting realdebrid:
 
 *Please keep in mind that most debrid services dont allow you to access their service from multiple IP addresses in parallel. This is not an issue if you have a Plex server running, since everything you stream through plex (from any location, no matter how many in parallel) is routed through your servers IP address. While you have your plex server running though, you should not download from your debrid service in any other way than through plex.*
 
@@ -33,7 +33,7 @@ This setup will utilize "screens", which are virtual Linux terminals.
 18) run `ls torrents` to confirm that you can now see the 3 folders "default", "movies" and "shows". If you don't see anything or you get errors, run `screen -r rclone` to return to your virtual rclone terminal and investigate any errors.
 19) you have successfully mounted realdebrid. You can return to your virtual rclone terminal any time by running `screen -r rclone`.
 
-## Setup Plex:
+## 2) Setup Plex:
 
 *follow any number of online guides on how to install and start your Plex server. Once the server is running and you have claimed it with your Plex account, follow these steps:*
 
@@ -45,7 +45,7 @@ This setup will utilize "screens", which are virtual Linux terminals.
 6) *Recommendation: disable 'video preview thumbnails', disable the scheduled task 'perfom extensive media analysis' to reduce the download traffic*
 7) Disable the libary setting "Empty trash after every scan", to make sure that no content is removed accidentaly
 
-## Setup plex_debrid:
+## 3) Setup plex_debrid:
 1) open a linux terminal 
 2) run `git clone https://github.com/itsToggle/plex_debrid`
 3) run `pip install -r ./plex_debrid/requirements.txt`
@@ -60,14 +60,14 @@ This setup will utilize "screens", which are virtual Linux terminals.
 This setup guide will follow the readme closely, but will go into more detail in some areas.
 This setup will utilize "screens", which are virtual Linux terminals.
 
-## Preperation:
+## 0) Preperation:
 1) open a linux terminal
 2) run `apt install screen`
 3) run `apt install git`
 4) install python 3.XX if not present
 5) install pip if not present
 
-## Mounting realdebrid:
+## 1) Mounting realdebrid:
 
 *Please keep in mind that most debrid services dont allow you to access their service from multiple IP addresses in parallel. This is not an issue if you have a Plex server running, since everything you stream through plex (from any location, no matter how many in parallel) is routed through your servers IP address. While you have your plex server running though, you should not download from your debrid service in any other way than through plex.*
 
@@ -91,7 +91,7 @@ This setup will utilize "screens", which are virtual Linux terminals.
 18) run `ls torrents` to confirm that you can now see the 3 folders "default", "movies" and "shows". If you don't see anything or you get errors, run `screen -r rclone` to return to your virtual rclone terminal and investigate any errors.
 19) you have successfully mounted realdebrid. You can return to your virtual rclone terminal any time by running `screen -r rclone`.
 
-## Setup Plex:
+## 2) Setup Plex:
 *follow any number of online guides on how to install and start your Plex server. Once the server is running and you have claimed it with your Plex account, follow these steps:*
 
 1) open a linux terminal
@@ -102,7 +102,7 @@ This setup will utilize "screens", which are virtual Linux terminals.
 6) *Recommendation: disable 'video preview thumbnails', disable the scheduled task 'perfom extensive media analysis' to reduce the download traffic*
 7) Disable the libary setting "Empty trash after every scan", to make sure that no content is removed accidentaly
 
-## Setup plex_debrid:
+## 3) Setup plex_debrid:
 1) open a linux terminal 
 2) run `git clone https://github.com/itsToggle/plex_debrid`
 3) run `pip install -r ./plex_debrid/requirements.txt`
@@ -117,12 +117,12 @@ This setup will utilize "screens", which are virtual Linux terminals.
 # Windows Setup
 This setup guide will follow the readme closely, but will go into more detail in some areas.
 
-## Preperation:
+## 0) Preperation:
 1) install python 3.XX
 2) install pip (https://pypi.org/project/pip/)
 3) install winfsp (https://winfsp.dev/)
 
-## Mounting realdebrid:
+## 1) Mounting realdebrid:
 
 *Please keep in mind that most debrid services dont allow you to access their service from multiple IP addresses in parallel. This is not an issue if you have a Plex server running, since everything you stream through plex (from any location, no matter how many in parallel) is routed through your servers IP address. While you have your plex server running though, you should not download from your debrid service in any other way than through plex.*
 
@@ -141,7 +141,7 @@ This setup guide will follow the readme closely, but will go into more detail in
 13) enter `./rclone.exe cmount realdebrid: X: --dir-cache-time 10s` to mount realdebrid. A new virtual computer drive with the letter `X` named `realdebrid` should show up on your computer. You should find 3 folders inside it, "movies", "shows" and "default".
 14) keep the terminal opened in order to keep rclone running. If everything works and you want to run rclone in the background, you can close the terminal and open it again like described in step 4. Now run the command `./rclone.exe cmount realdebrid: X: --dir-cache-time 10s --no-console`. The console should close and rclone should run in the background. For an autostart routine for both rclone and plex_debrid check out: https://discord.com/channels/1021692389368283158/1021692389812871170/1034011741979414538
 
-## Setup Plex:
+## 2) Setup Plex:
 0) follow any number of online guides on how to install and start your Plex server. Once the server is running and you have claimed it with your Plex account, follow these steps:
 
 1) open the Plex webUI 
@@ -150,7 +150,7 @@ This setup guide will follow the readme closely, but will go into more detail in
 6) *Recommendation: disable 'video preview thumbnails', disable the scheduled task 'perfom extensive media analysis' to reduce the download traffic*
 7) Disable the libary setting "Empty trash after every scan", to make sure that no content is removed accidentaly
 
-## Setup plex_debrid:
+## 3) Setup plex_debrid:
 0) open https://GitHub.com/itsToggle/plex_debrid click on "code" (top right) and then "download zip". Extract the downloaded zip to your desktop, which should create a "plex_debrid" folder. In this folder you should find multiple files.
 1) windows 10: *open the "plex_debrid" folder. in the opened windows explorer, click on the "file" ribbon and then click on "open PowerShell here" to open a terminal* windows 11: *right-click on the "plex_debrid" folder on your desktop. Press and hold the `shift` key on your keyboard and click on "show more options". Select "Open PowerShell here". A terminal opens.*
 2) inside the terminal, enter the command `pip install -r requirements.txt` and press `enter`
@@ -162,10 +162,10 @@ This setup guide will follow the readme closely, but will go into more detail in
 # Docker Setup
 This setup guide will follow the readme closely, but will go into more detail in some areas.
 
-## Preperation:
+## 0) Preperation:
 1) install docker
 
-## Mounting realdebrid:
+## 1) Mounting realdebrid:
 
 *Please keep in mind that most debrid services dont allow you to access their service from multiple IP addresses in parallel. This is not an issue if you have a Plex server running, since everything you stream through plex (from any location, no matter how many in parallel) is routed through your servers IP address. While you have your plex server running though, you should not download from your debrid service in any other way than through plex.*
 
@@ -176,7 +176,7 @@ This setup guide will follow the readme closely, but will go into more detail in
 5) to check if the volume has been created successfully, run `docker run --rm -i -v=realdebrid:/tmp/myvolume busybox find /tmp/myvolume` - you should see your torrent files from realdebrid.com/torrents being printed.
 6) you have successfully created a realdebrid docker volume. You can now mount this volume into any docker container.
 
-## Setup Plex:
+## 2) Setup Plex:
 
 *follow any number of online guides on how to install and start your Plex server docker container. Once the server is running and you have claimed it with your Plex account, follow these steps:*
 
@@ -188,7 +188,7 @@ This setup guide will follow the readme closely, but will go into more detail in
 6) *Recommendation: disable 'video preview thumbnails', disable the scheduled task 'perfom extensive media analysis' to reduce the download traffic*
 7) Disable the libary setting "Empty trash after every scan", to make sure that no content is removed accidentaly
 
-## Setup plex_debrid:
+## 3) Setup plex_debrid:
 1) run `docker pull itstoggle/plex_debrid`
 2) run `docker run -v /path/to/config:/config --net host -ti itstoggle/plex_debrid` . Where /path/to/config is the directory path where you want to save your plex_debrid config data
 3) follow the setup instructions
