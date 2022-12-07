@@ -157,3 +157,39 @@ This setup guide will follow the readme closely, but will go into more detail in
 3) start the script inside this terminal by running the command `python ./main.py`
 4) follow the prompted instructions and the main readme from here.
 5) For an autostart routine for both rclone and plex_debrid check out: https://discord.com/channels/1021692389368283158/1021692389812871170/1034011741979414538
+
+
+# Docker Setup
+This setup guide will follow the readme closely, but will go into more detail in some areas.
+
+## Preperation:
+1) install docker
+
+## Mounting realdebrid:
+
+*Please keep in mind that most debrid services dont allow you to access their service from multiple IP addresses in parallel. This is not an issue if you have a Plex server running, since everything you stream through plex (from any location, no matter how many in parallel) is routed through your servers IP address. While you have your plex server running though, you should not download from your debrid service in any other way than through plex.*
+
+1) run `sudo mkdir -p ~/rclone/config`
+2) run `sudo mkdir -p ~/rclone/cache`
+3) run `docker plugin install itstoggle/docker-volume-rclone_rd:amd64 args="-v" --alias rclone --grant-all-permissions config=~/rclone/config cache=~/rclone/cache`
+4) run `docker volume create realdebrid -d rclone -o type=realdebrid -o realdebrid-api_key=your-api-key-here -o allow-other=true -o dir-cache-time=10s`
+5) to check if the volume has been created successfully, run `docker run --rm -i -v=realdebrid:/tmp/myvolume busybox find /tmp/myvolume` - you should see your torrent files from realdebrid.com/torrents being printed.
+6) you have successfully created a realdebrid docker volume. You can now mount this volume into any docker container.
+
+## Setup Plex:
+
+*follow any number of online guides on how to install and start your Plex server docker container. Once the server is running and you have claimed it with your Plex account, follow these steps:*
+
+1) attach the realdebrid volume to your plex docker container using the flag `-v=realdebrid:/torrents` in your plex containers "run" command.
+2) start your plex container
+3) open the Plex webUI
+4) create a new Plex library for movies, add the folders "/torrents/default" and "/torrents/movies"
+5) create a new Plex library for shows, add the folders "/torrents/default" and "/torrents/shows"
+6) *Recommendation: disable 'video preview thumbnails', disable the scheduled task 'perfom extensive media analysis' to reduce the download traffic*
+7) Disable the libary setting "Empty trash after every scan", to make sure that no content is removed accidentaly
+
+## Setup plex_debrid:
+1) run `docker pull itstoggle/plex_debrid`
+2) run `docker run -v /path/to/config:/config --net host -ti itstoggle/plex_debrid` . Where /path/to/config is the directory path where you want to save your plex_debrid config data
+3) follow the setup instructions
+4) choose option "1) Run" to run the download automation
