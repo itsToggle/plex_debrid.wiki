@@ -172,7 +172,7 @@ This setup guide will follow the readme closely, but will go into more detail in
 1) run `sudo mkdir -p ~/rclone/config`
 2) run `sudo mkdir -p ~/rclone/cache`
 3) run `docker plugin install itstoggle/docker-volume-rclone_rd:amd64 args="-v" --alias rclone --grant-all-permissions config=~/rclone/config cache=~/rclone/cache`
-4) run `docker volume create realdebrid -d rclone -o type=realdebrid -o realdebrid-api_key=your-api-key-here -o allow-other=true -o dir-cache-time=10s`
+4) run `docker volume create realdebrid -d rclone -o type=realdebrid -o realdebrid-api_key=your-api-key-here -o allow-other=true -o dir-cache-time=10s` (replace `your-api-key-here` with your realdebrid api key which you can find on https://real-debrid.com/apitoken)
 5) to check if the volume has been created successfully, run `docker run --rm -i -v=realdebrid:/tmp/myvolume busybox find /tmp/myvolume` - you should see your torrent files from realdebrid.com/torrents being printed.
 6) you have successfully created a realdebrid docker volume. You can now mount this volume into any docker container.
 
