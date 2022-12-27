@@ -180,7 +180,25 @@ This setup guide will follow the readme closely, but will go into more detail in
 
 *follow any number of online guides on how to install and start your Plex server docker container. Once the server is running and you have claimed it with your Plex account, follow these steps:*
 
-1) attach the realdebrid volume to your plex docker container using the flag `-v=realdebrid:/torrents` in your plex containers "run" command.
+1) attach the realdebrid volume to your plex docker container using the flag `-v=realdebrid:/torrents` in your plex containers "run" command. If you are using compose for your plex container, add the realdebrid volume similar to this: 
+
+```
+version: '3'
+services:
+    pms-docker:
+        image: plexinc/pms-docker:plexpass
+        container_name: plex
+        ports:
+            - ...
+        volumes:
+            - ...
+            - realdebrid:/torrents        
+
+volumes:
+    realdebrid:
+        external: true
+```
+
 2) start your plex container
 3) open the Plex webUI
 4) create a new Plex library for movies, add the folders "/torrents/default" and "/torrents/movies"
