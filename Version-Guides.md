@@ -28,16 +28,6 @@
 (H?D?.?CAM)           - matches "HD-CAM", "HDCAM", "HD.CAM", "CAM", ...
 (S[0-9]+E[0-9]+)      - matches "S", followed by "one or more numbers", followed by "E", followed by "one or more numbers"
 ```
-
-### Advanced Regex Syntax:
-
-#### Conditional Regex:
-
-*Conditional regex definitions allow you to use if-else statements inside your version rules.*
-
-```
-(?(?=(regex-rule))(regex-if-true)|(regex-if-false))
-```
  
 # Triggers:
 
