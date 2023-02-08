@@ -37,6 +37,9 @@ Here are some more advanced examples of regex definitions:
 
 ## resolution:
 *Lets you sort releases by their resolution*
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -48,9 +51,14 @@ Here are some more advanced examples of regex definitions:
 unit: None
 format: float number (420, 69.69, -1337)
 ```
+</details>
 
 ## bitrate:
 *Lets you sort releases by their estimated bitrate. Bitrate is estimated by dividing the total release size by the playtime according to Plex Discover (Plex integration required)*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -62,9 +70,14 @@ format: float number (420, 69.69, -1337)
 unit: Mbit/s
 format: float number (420, 69.69, -1337)
 ```
+</details>
 
 ## size:
 *Lets you sort releases by their total size*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -76,9 +89,14 @@ format: float number (420, 69.69, -1337)
 unit: GB
 format: float number (420, 69.69, -1337)
 ```
+</details>
 
 ## seeders:
 *Lets you sort releases by their number of seeders. Number of seeders is gathered from the scraper source.*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -90,9 +108,14 @@ format: float number (420, 69.69, -1337)
 unit: None
 format: float number (420, 69.69, -1337)
 ```
+</details>
 
 ## title:
 *Lets you sort releases by performing regex searches on the release title*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -104,9 +127,14 @@ format: float number (420, 69.69, -1337)
 unit: None
 format: regex definition (see Basics chapter)
 ```
+</details>
 
 ## source:
 *Lets you sort releases by performing regex searches on their scraper source (e.g. rarbg, jackett: torrentgalaxy, jackett: rutorrent, etc)*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -118,17 +146,27 @@ format: regex definition (see Basics chapter)
 unit: None
 format: regex definition (see Basics chapter)
 ```
+</details>
 
 ## cache status:
 *Lets you sort releases by their cache status on your debrid services*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
 ["cached", "uncached"]
 ```
+</details>
 
 ## file names:
 *Lets you sort releases by performing regex searches on the individual release files (realdebrid integration required)*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -140,9 +178,14 @@ format: regex definition (see Basics chapter)
 unit: None
 format: regex definition (see Basics chapter)
 ```
+</details>
 
 ## file sizes:
 *Lets you sort releases by the size of the individual release files (realdebrid integration required)*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -154,6 +197,7 @@ format: regex definition (see Basics chapter)
 unit: GB
 format: float number (420, 69.69, -1337)
 ```
+</details>
 
 
 # Triggers:
@@ -162,6 +206,10 @@ format: float number (420, 69.69, -1337)
 
 ## retries:
 *Lets you define a minimum and maximum number of retries for your version. Defining a minimum number of retries lets you search for versions sequentially in 30 minute intervals. The retry counter for a given media item only goes up, if one or more versions has unsuccessfully searched for this media item.*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -173,9 +221,14 @@ format: float number (420, 69.69, -1337)
 unit: None
 format: larger than 0 float number (420, 69.69)
 ```
+</details>
 
 ## airtime_offset:
 *Lets you define an offset to the original airtime of an episode/movie for this version. With this you can start scraping earlier or later than the offical air time gathered from Plex Discover or Trakt*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -187,9 +240,14 @@ format: larger than 0 float number (420, 69.69)
 unit: hours
 format: float number (420, 69.69, -1337), positive value delays scraping, negative value advances scraping.
 ```
+</details>
 
 ## year:
 *Lets you define that this version should only apply to media items from a specific year.*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -201,17 +259,27 @@ format: float number (420, 69.69, -1337), positive value delays scraping, negati
 unit: None
 format: float number (420, 69.69, -1337)
 ```
+</details>
 
 ## media type:
 *Lets you define that this version should only apply to media items from a specific media type (movies or shows).*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
 ["all", "movies", "shows"]
 ```
+</details>
 
 ## title:
 *Lets you define that this version should only apply to media items whos title matches a defined regex. This lets you exclude specifc shows/movies from a version.*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -223,9 +291,14 @@ format: float number (420, 69.69, -1337)
 unit: None
 format: regex definition (see Basics chapter)
 ```
+</details>
 
 ## user:
 *Lets you define that this version should only apply to media items which have been requested/watchlisted by specified users. This lets you define versions that only apply to the admin user / invited friends.*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -237,9 +310,14 @@ format: regex definition (see Basics chapter)
 unit: None
 format: regex definition (see Basics chapter)
 ```
+</details>
 
 ## genre:
 *Lets you define that this version should only apply to media items of a specific genre.*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -251,9 +329,14 @@ format: regex definition (see Basics chapter)
 unit: None
 format: regex definition (see Basics chapter)
 ```
+</details>
 
 ## scraper sources:
 *Lets you define which of your active scraper sources should be used for this version. You can define multiple scraper source triggers to scrape your source selections sequentially.*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -271,9 +354,14 @@ Example: You only want to scrape Jackett and 1337x, if rarbg didn't return any r
 B) scraper source  requirement  :  include  rarbg
 C) scraper source  requirement  :  include  (jackett|1337x)
 ```
+</details>
 
 ## scraping adjustment:
 *Lets you define multiple adjustments to the way plex_debrid scrapes your media. The current options are "add text before title" and "add text after title". This lets you scrape for multiple, specific uploaders in the defined order for example.*
+
+<details>
+  <summary><b><u>Details:</b></u></summary>
+
 ### operators:
 *The possible operators that can be used with this rule*
 ```
@@ -291,3 +379,4 @@ Example: You want to scrape using the uploader [SubsPlease] first, and if that d
 B) scraping adjustment  requirement  :  add text before title  [SubsPlease]
 C) scraping adjustment  requirement  :  add text before title  [Shit]
 ```
+</details>
