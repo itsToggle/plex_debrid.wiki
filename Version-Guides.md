@@ -1,5 +1,5 @@
 # Basics
-*Text based rule values are interpreted as regex definitions, are case-insensitive and use official regex syntax. check out regexr.com to try out your regex definitions, or visit our discord server to see how other people use versions.*
+*Text based values are interpreted as regex definitions, are case-insensitive and use official regex syntax. check out regexr.com to try out your regex definitions, or visit our discord server to see how other people use versions.*
 
 ## Regex Basics:
 *small list of typical special characters*
