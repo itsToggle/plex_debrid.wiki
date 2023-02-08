@@ -35,28 +35,192 @@ Here are some more advanced examples of regex definitions:
 
 *"Rules" define the quality requirements of your versions. The rules can be either formulated as a requirement or as a preference. The first rule has the highest priority, the last one the lowest.*
 
-## resolution
-## bitrate 
-## size
-## seeders
-## title
-## source
-## cache status
-## file names
-## file sizes
+## resolution:
+*Lets you sort releases by their resolution*
+### operators:
+*The possible operators that can be used with this rule*
+["==", ">=", "<=", "highest", "lowest"]
+### value:
+*The unit and format for this rule*
+unit: None
+format: float number (420, 69.69, -1337)
+
+## bitrate:
+*Lets you sort releases by their estimated bitrate. Bitrate is estimated by dividing the total release size by the playtime according to Plex Discover (Plex integration required)*
+### operators:
+*The possible operators that can be used with this rule*
+["==", ">=", "<=", "highest", "lowest"]
+### value:
+*The unit and format for this rule*
+unit: Mbit/s
+format: float number (420, 69.69, -1337)
+
+## size:
+*Lets you sort releases by their total size*
+### operators:
+*The possible operators that can be used with this rule*
+["==", ">=", "<=", "highest", "lowest"]
+### value:
+*The unit and format for this rule*
+unit: GB
+format: float number (420, 69.69, -1337)
+
+## seeders:
+*Lets you sort releases by their number of seeders. Number of seeders is gathered from the scraper source.*
+### operators:
+*The possible operators that can be used with this rule*
+["==", ">=", "<=", "highest", "lowest"]
+### value:
+*The unit and format for this rule*
+unit: None
+format: float number (420, 69.69, -1337)
+
+## title:
+*Lets you sort releases by performing regex searches on the release title*
+### operators:
+*The possible operators that can be used with this rule*
+["==", "include", "exclude"]
+### value:
+*The unit and format for this rule*
+unit: None
+format: regex definition (see Basics chapter)
+
+## source:
+*Lets you sort releases by performing regex searches on their scraper source (e.g. rarbg, jackett: torrentgalaxy, jackett: rutorrent, etc)*
+### operators:
+*The possible operators that can be used with this rule*
+["==", "include", "exclude"]
+### value:
+*The unit and format for this rule*
+unit: None
+format: regex definition (see Basics chapter)
+
+## cache status:
+*Lets you sort releases by their cache status on your debrid services*
+### operators:
+*The possible operators that can be used with this rule*
+["cached", "uncached"]
+
+## file names:
+*Lets you sort releases by performing regex searches on the individual release files (realdebrid integration required)*
+### operators:
+*The possible operators that can be used with this rule*
+["include", "exclude"]
+### value:
+*The unit and format for this rule*
+unit: None
+format: regex definition (see Basics chapter)
+
+## file sizes:
+*Lets you sort releases by the size of the individual release files (realdebrid integration required)*
+### operators:
+*The possible operators that can be used with this rule*
+["all files >=", "all files <=", "video files >=", "video files <="]
+### value:
+*The unit and format for this rule*
+unit: GB
+format: float number (420, 69.69, -1337)
+
 
 # Triggers:
 
 *"Triggers" define when plex_debrid should look for a version. You can add triggers that limit a version to a specific media type, or to specific movies/shows. You can define how many times plex_debrid should attempt to download a version and how many attempts should be made with other versions, before a version is attempted to be downloaded. Other triggers can limit a version to a specific genre or can limit a version to a specific user that requested the movie/show.*
 
+## retries:
+*Lets you define a minimum and maximum number of retries for your version. Defining a minimum number of retries lets you search for versions sequentially in 30 minute intervals. The retry counter for a given media item only goes up, if one or more versions has unsuccessfully searched for this media item.*
+### operators:
+*The possible operators that can be used with this rule*
+["==",">=", "<="]
+### value:
+*The unit and format for this rule*
+unit: None
+format: larger than 0 float number (420, 69.69)
+
+## airtime_offset:
+*Lets you define an offset to the original airtime of an episode/movie for this version. With this you can start scraping earlier or later than the offical air time gathered from Plex Discover or Trakt*
+### operators:
+*The possible operators that can be used with this rule*
+["=="]
+### value:
+*The unit and format for this rule*
+unit: hours
+format: float number (420, 69.69, -1337), positive value delays scraping, negative value advances scraping.
+
+## year:
+*Lets you define that this version should only apply to media items from a specific year.*
+### operators:
+*The possible operators that can be used with this rule*
+["==",">=", "<="]
+### value:
+*The unit and format for this rule*
+unit: None
+format: float number (420, 69.69, -1337)
+
+## media type:
+*Lets you define that this version should only apply to media items from a specific media type (movies or shows).*
+### operators:
+*The possible operators that can be used with this rule*
+["all", "movies", "shows"]
+
+## title:
+*Lets you define that this version should only apply to media items whos title matches a defined regex. This lets you exclude specifc shows/movies from a version.*
+### operators:
+*The possible operators that can be used with this rule*
+["==", "include", "exclude"]
+### value:
+*The unit and format for this rule*
+unit: None
+format: regex definition (see Basics chapter)
+
+## user:
+*Lets you define that this version should only apply to media items which have been requested/watchlisted by specified users. This lets you define versions that only apply to the admin user / invited friends.*
+### operators:
+*The possible operators that can be used with this rule*
+["==", "include", "exclude"]
+### value:
+*The unit and format for this rule*
+unit: None
+format: regex definition (see Basics chapter)
+
+## genre:
+*Lets you define that this version should only apply to media items of a specific genre.*
+### operators:
+*The possible operators that can be used with this rule*
+["==", "include", "exclude"]
+### value:
+*The unit and format for this rule*
+unit: None
+format: regex definition (see Basics chapter)
 
 ## scraper sources:
-*The "scraper sources" trigger will let you define which of your active scraper sources should be used for this version.*
-You can define multiple scraper source triggers to scrape your source selections sequentially.
+*Lets you define which of your active scraper sources should be used for this version. You can define multiple scraper source triggers to scrape your source selections sequentially.*
+### operators:
+*The possible operators that can be used with this rule*
+["==", "include", "exclude"]
+### value:
+*The unit and format for this rule*
+unit: None
+format: regex definition (see Basics chapter)
+### example:
 Example: You only want to scrape Jackett and 1337x, if rarbg didn't return any release:
 ```
 B) scraper source  requirement  :  include  rarbg
 C) scraper source  requirement  :  include  (jackett|1337x)
 ```
+
 ## scraping adjustment:
-*The "scraping adjustment" trigger will let you define multiple adjustments to the way plex_debrid scrapes your media. The current options are "add text before title" and "add text after title". This lets you scrape for specific uploaders for example.*
+*Lets you define multiple adjustments to the way plex_debrid scrapes your media. The current options are "add text before title" and "add text after title". This lets you scrape for multiple, specific uploaders in the defined order for example.*
+### operators:
+*The possible operators that can be used with this rule*
+["add text before title", "add text after title"]
+### value:
+*The unit and format for this rule*
+unit: None
+format: None
+
+### example:
+Example: You want to scrape using the uploader [SubsPlease] first, and if that doesnt return any releases you want to scrape the uploader [Shit]:
+```
+B) scraping adjustment  requirement  :  add text before title  [SubsPlease]
+C) scraping adjustment  requirement  :  add text before title  [Shit]
+```
