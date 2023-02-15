@@ -139,7 +139,7 @@ This setup guide will follow the readme closely, but will go into more detail in
 11) follow the rest of the prompted instructions
 12) enter `q` to quit out of the rclone config menu
 13) enter `./rclone.exe cmount realdebrid: X: --dir-cache-time 10s` to mount realdebrid. A new virtual computer drive with the letter `X` named `realdebrid` should show up on your computer. You should find 3 folders inside it, "movies", "shows" and "default".
-14) keep the terminal opened in order to keep rclone running. If everything works and you want to run rclone in the background, you can close the terminal and open it again like described in step 4. Now run the command `./rclone.exe cmount realdebrid: X: --dir-cache-time 10s --no-console`. The console should close and rclone should run in the background. For an autostart routine for both rclone and plex_debrid check out: https://discord.com/channels/1021692389368283158/1021692389812871170/1034011741979414538
+14) keep the terminal opened in order to keep rclone running. If everything works and you want to run rclone in the background, you can close the terminal and open it again like described in step 4. Now run the command `./rclone.exe cmount realdebrid: X: --dir-cache-time 10s --no-console`. The console should close and rclone should run in the background. For an autostart routine for both rclone and plex_debrid check out: https://discord.com/channels/1021692389368283158/1021692389812871169/1072245007723020348
 
 ## 2) Setup Plex:
 0) follow any number of online guides on how to install and start your Plex server. Once the server is running and you have claimed it with your Plex account, follow these steps:
@@ -156,7 +156,7 @@ This setup guide will follow the readme closely, but will go into more detail in
 2) inside the terminal, enter the command `pip install -r requirements.txt` and press `enter`
 3) start the script inside this terminal by running the command `python ./main.py`
 4) follow the prompted instructions and the main readme from here.
-5) For an autostart routine for both rclone and plex_debrid check out: https://discord.com/channels/1021692389368283158/1021692389812871170/1034011741979414538
+5) For an autostart routine for both rclone and plex_debrid check out: https://discord.com/channels/1021692389368283158/1021692389812871169/1072245007723020348
 
 
 # Docker Setup
