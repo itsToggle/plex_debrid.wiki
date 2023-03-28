@@ -14,7 +14,7 @@ This setup will utilize "screens", which are virtual Linux terminals.
 *Please keep in mind that most debrid services dont allow you to access their service from multiple IP addresses in parallel. This is not an issue if you have a Plex server running, since everything you stream through plex (from any location, no matter how many in parallel) is routed through your servers IP address. While you have your plex server running though, you should not download from your debrid service in any other way than through plex.*
 
 1) open a linux terminal
-2) run `wget https://github.com/itsToggle/rclone_RD/releases/download/v1.58.1-rd.2.1/rclone-linux-arm64`
+2) run `wget https://github.com/itsToggle/rclone_RD/releases/download/v1.58.1-rd.2.2/rclone-linux-arm64`
 3) run `chmod u+x ./rclone-linux-arm64`
 4) run `./rclone-linux-arm64 config`
 5) type `n` to create a new rclone remote
@@ -72,7 +72,7 @@ This setup will utilize "screens", which are virtual Linux terminals.
 *Please keep in mind that most debrid services dont allow you to access their service from multiple IP addresses in parallel. This is not an issue if you have a Plex server running, since everything you stream through plex (from any location, no matter how many in parallel) is routed through your servers IP address. While you have your plex server running though, you should not download from your debrid service in any other way than through plex.*
 
 1) open a linux terminal
-2) run `wget https://github.com/itsToggle/rclone_RD/releases/download/v1.58.1-rd.2.1/rclone-linux`
+2) run `wget https://github.com/itsToggle/rclone_RD/releases/download/v1.58.1-rd.2.2/rclone-linux`
 3) run `chmod u+x ./rclone-linux`
 4) run `./rclone-linux config`
 5) type `n` to create a new rclone remote
