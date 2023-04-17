@@ -212,3 +212,102 @@ volumes:
 2) run `docker run -v /path/to/config:/config --net host -ti itstoggle/plex_debrid` . Where /path/to/config is the directory path where you want to save your plex_debrid config data
 3) follow the setup instructions
 4) choose option "1) Run" to run the download automation
+
+# Android (Nvidia Shield) Setup
+
+*provided by discord user @bunny, huge shout-out to him!*
+
+Please note that this readme only includes some setup assistance for Nvidia Shield TV Pro. Check the main branch for a more detailed readme regarding the actual plex_debrid usage!
+
+If you have any troubles with any part of this project, please come join us on the Plex_Debrid discord and we are more than happy to help you out!
+
+
+## Prerequisites
+
+The next few steps assume you have a rooted Nvidia Shield TV Pro. 
+
+If your Shield is not yet rooted, please check out the guides provided by the geniuses over at the XDA forums: https://forum.xda-developers.com/t/patched-boot-imgs-achieve-root-on-stock-firmware-and-keep-ai-upscaling.4524873/.
+
+This guide assumes basic knowledge of Magisk, ADB and other Android tools. If your device is not yet rooted, you will learn all about these as you go through the process. If you rooted your device a while ago, and may be a bit rusty, head over to https://forum.xda-developers.com/c/nvidia-shield-tv-shield-tv-pro-2019.9577/.
+
+You may want a mouse and keyboard plugged into your shield for this. Alternately, the Shield App has good trackpad and typing functionaliyt. 
+
+## Instructions
+
+### Step 1: Downloads
+
+On your PC download the following:
+- Magisk (apk file) (https://github.com/topjohnwu/Magisk)
+- Rclone Magisk Module (https://github.com/AvinashReddy3108/rclone-mount-magisk)
+- Termux (https://github.com/termux/termux-app)
+- Safetynet Fix (https://github.com/kdrag0n/safetynet-fix) (This enables AI upscaling)
+
+On your Shield install File XPlore from the Google Play Store (This is what we will use to install all the above)
+
+### Step 2: Prepare your rclone file
+
+Note, we haven't managed to get itsToggle's rclone fork working just yet, so are using original rclone and webdav. 
+
+First things first, letâ€™s get you prepared to mount your debrid service.
+Do this by getting your rclone config file ready to go. 
+
+On your shield: 
+
+1) Create a folder anywhere you like called /.rclone/ 
+2) Install rclone on your computer and run the config, then grab the config file from C:\Users\you\AppData\Roaming\rclone and save it into your new /.rclone/ folder (this step is necessary because the config encrypts your password)  
+
+*Tip:* You can run the config through a WebGUI if you're more comfortable with that.
+
+### Step 3: Load your software onto the Shield
+
+I found the easiest way to load items onto the  shield was with the inbuilt â€˜network haringâ€™ functionality. 
+
+To do this, using your shield navigate to the settings menu and then to 'sharing'. Enable 'network sharing'. Clicking into here will show you credentials you can use to access the Shield from your file explorer on your PC. 
+
+Put the files you downloaded before onto your Shield:
+- Magisk (.apk)
+- Rclone Magisk Module (.zip)
+- Termux (.apk)
+- Safetynet Fix (.zip)
+
+Put your /.rclone/ folder containing your conf file on the root folder.
+
+### 4) Install Magisk 
+
+Using File Xplore, install the Magisk apk file. This will walk you through steps for installation. 
+
+### 4) Install Magisk Modles 
+
+Using Magisk, install your Rclone and Safetynet modules. 
+
+When installing Rclone you should get a message saying the drive has been mounted successfully. 
+
+If you got an error that your config file could not be loaded, please double check that all the details are correct. You can try running rclone config through Termux and see how you go, but run pkg update and termux-setup-storage beforehand.
+
+### 3) Set up Plex 
+
+On shield 
+1) Set up Plex for the first time on your Shield 
+
+On your PC: 
+3)    Create a plex 'movie' library of the mounted virtual drive or add the virtual drive to an existing 'movie' library. (/mnt/cloud/your-remote) 
+4)    Create a plex 'shows' library of the mounted virtual drive or add the virtual drive to an existing 'shows' library. (/mnt/cloud/your-remote)
+
+*Recommendation:* disable 'video preview thumbnails', disable the scheduled task 'perfom extensive media analysis' to reduce the download traffic
+
+### 4) Set up plex_debrid 
+
+On Shield, using Termux 
+
+1)    run command 'apt update && pkg update'
+2)    run command 'pkg install python'
+3)    run command 'pkg install git'
+4)    run command 'termux-setup-storage', allow the permission
+5)    run command 'git clone https://github.com/itsToggle/plex_debrid'
+6)    run command 'pip install -r plex_debrid/requirements.txt'
+7)    run command 'python plex_debrid/main.py'
+8)    The script will guide you through the initial setup.
+9)    Choose option '1' to run the download automation. Choose option '2' to explore or edit the Settings.
+
+You're done! Read the rest of the main README for more detailed settings and info.
+ 
